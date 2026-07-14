@@ -96,7 +96,7 @@ public class UnrealEnginePython : ModuleRules
 
         PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
         string enableUnityBuild = System.Environment.GetEnvironmentVariable("UEP_ENABLE_UNITY_BUILD");
-        bFasterWithoutUnity = string.IsNullOrEmpty(enableUnityBuild);
+        // bFasterWithoutUnity = string.IsNullOrEmpty(enableUnityBuild);
 
         PublicIncludePaths.AddRange(
             new string[] {
@@ -200,7 +200,7 @@ public class UnrealEnginePython : ModuleRules
             });
         }
 
-        if ((Target.Platform == UnrealTargetPlatform.Win64) || (Target.Platform == UnrealTargetPlatform.Win32))
+        if ((Target.Platform == UnrealTargetPlatform.Win64))
         {
             if (pythonHome == "")
             {
@@ -213,7 +213,7 @@ public class UnrealEnginePython : ModuleRules
             System.Console.WriteLine("Using Python at: " + pythonHome);
             PublicIncludePaths.Add(pythonHome);
             string libPath = GetWindowsPythonLibFile(pythonHome);
-            PublicLibraryPaths.Add(Path.GetDirectoryName(libPath));
+            PublicAdditionalLibraries.Add(Path.GetDirectoryName(libPath));
             PublicAdditionalLibraries.Add(libPath);
         }
         else if (Target.Platform == UnrealTargetPlatform.Mac)
@@ -229,7 +229,7 @@ public class UnrealEnginePython : ModuleRules
             System.Console.WriteLine("Using Python at: " + pythonHome);
             PublicIncludePaths.Add(pythonHome);
             string libPath = GetMacPythonLibFile(pythonHome);
-            PublicLibraryPaths.Add(Path.GetDirectoryName(libPath));
+            PublicAdditionalLibraries.Add(Path.GetDirectoryName(libPath));
             PublicDelayLoadDLLs.Add(libPath);
         }
         else if (Target.Platform == UnrealTargetPlatform.Linux)
@@ -261,12 +261,12 @@ public class UnrealEnginePython : ModuleRules
         else if (Target.Platform == UnrealTargetPlatform.Android)
         {
             PublicIncludePaths.Add(System.IO.Path.Combine(ModuleDirectory, "../../android/python35/include"));
-            PublicLibraryPaths.Add(System.IO.Path.Combine(ModuleDirectory, "../../android/armeabi-v7a"));
+            PublicAdditionalLibraries.Add(System.IO.Path.Combine(ModuleDirectory, "../../android/armeabi-v7a"));
             PublicAdditionalLibraries.Add("python3.5m");
 
             string APLName = "UnrealEnginePython_APL.xml";
             string RelAPLPath = Utils.MakePathRelativeTo(System.IO.Path.Combine(ModuleDirectory, APLName), Target.RelativeEnginePath);
-            AdditionalPropertiesForReceipt.Add(new ReceiptProperty("AndroidPlugin", RelAPLPath));
+            AdditionalPropertiesForReceipt.Add("AndroidPlugin", RelAPLPath);
         }
 #endif
 
