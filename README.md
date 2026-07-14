@@ -1,2 +1,2 @@
-# Unreal Engine Embedded Python Interpreter
+# UE5 Embedded Python Interpreter
 
